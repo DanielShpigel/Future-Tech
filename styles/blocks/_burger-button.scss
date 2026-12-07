@@ -1,0 +1,57 @@
+@use '../helpers' as *;
+
+.burger-button{
+  @include square(rem(34));
+
+  display: inline-flex;
+  flex-direction: column;/*размещаем наши линии в колонку*/
+  justify-content: space-between;
+  padding: rem(8.5) rem(4.25);
+  color: var(--color-light);/*указываем цвет, чтобы наши линии могли ссылаться просто на цвет объекта*/
+  background-color:transparent;
+  border:none;/*отключаем из=за стандартного(заданного) поведения кнопок*/
+
+  @include hover{
+    color: var(--color-accent);/*при наведении - в желтый*/
+  }
+
+  &.is-active{/*Данный класс добавили для состояния
+   нажатия на кнопку(добавили его сначала кнопке,
+   чтобы видеть изменения, затем удалили из html
+   и добавили в класс header-overlay),
+  чтобы она образовала крестик, проверить как будет
+  работать анимация можно в консоли браузере: .cls -> is-active*/
+    .burger-button__line {
+      &:first-child {
+        rotate: 45deg;
+        transform-origin: 0;
+        translate: 0.25em -0.1em;/*Последними двумя свойствами
+        корректируем смещение первой линии по осям, подобрать нужное
+         значение можно через консоль браузера, чтобы получился крестик*/
+      }
+
+      &:nth-child(2) {
+        rotate: -45deg;
+      }
+
+      &:nth-child(3) {
+        width: 0; /*Убираем видимость линии*/
+      }
+    }
+  }
+
+
+
+  &__line{
+    width:100%;/*ширина линии во всю ширину элемента*/
+    height:rem(2);
+    background-color: currentColor;
+    border-radius: 1rem;/*любое значение больше rem(2)*/
+    transition-duration: var(--transition-duration);
+
+    &:last-child{
+      align-self: flex-end;
+      width: 55%;
+    }/*последняя строка вполовину короче и прижата к правому краю*/
+  }
+}

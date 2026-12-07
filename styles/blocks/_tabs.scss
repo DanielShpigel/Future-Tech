@@ -1,0 +1,96 @@
+@use '../helpers' as *;
+
+.tabs {
+  &__header{
+    border-bottom: var(--border);
+
+    @include tablet{
+      overflow-x: auto;
+      /*блок по ширине занимает столько места,
+      сколько необходимо для размещения всего содержимого
+      (уходит за пределы окна браузера, появляется
+      горизонтальный скролл)*/
+    }
+  }
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    column-gap: rem(20);
+    padding-block: fluid(50, 20);
+
+    &--compact{
+      display: inline-flex;
+      column-gap:rem(10);
+      padding:rem(10);
+      background-color: var(--color-dark);
+      border-radius: rem(10);
+
+      .tabs__button{
+        padding-block: rem(18);
+        padding-inline: rem(38);
+
+        &.is-active{
+          background-color: var(--color-dark-15);
+        }
+
+        @include laptop{
+          padding-block: rem(14);
+          padding-inline: rem(24);
+        }
+      }
+    }
+
+    @include laptop{
+      column-gap: rem(14);
+    }
+
+    @include tablet{
+      width: max-content;/*контент внутри кнопок не сжимается, кнопки остаются такими же (для скролла)*/
+    }
+  }
+
+  &__button{
+    padding: fluid(30,18) rem(11);/*Для вертикальныз взяли мин и макс, для горизонтальных - из мобилки*/
+    color:var(--color-gray-60);
+    background-color: transparent;
+    border: var(--border);
+    border-radius: rem(8);
+    font-size: rem(18);
+
+    @include hover{
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      box-shadow: 0 0 rem(10) rem(1) var(--color-accent);
+    }
+
+    @include laptop{
+      font-size: rem(14);
+    }
+
+    &.is-active{
+      color: var(--color-light);
+      font-weight: 500;
+      background-color: var(--color-dark-10);
+      pointer-events: none;/*Так как первая кнопка
+      у нас находится в активном состоянии, то
+      отключаем возможность наведения на нее
+      (и срабатывания стилей ховера)*/
+    }
+  }
+
+  &__content{
+    &:not(.is-active){
+      display: none;
+    }
+
+    &:focus-visible{
+      outline-offset: -1rem;/*Данной записью сместили
+       обводку блока вовнутрь(видимую область),
+       так как по горизонтали блок выходит
+       за пределы окна браузера*/
+    }
+
+
+  }
+}

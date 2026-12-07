@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.expandable-content{
+--initialMaxHeight: #{rem(500)};
+
+  position: relative;
+  overflow-y: hidden;
+
+  &.is-expanded,
+  .expandable-content__button{
+    &::before{
+      @include hide;
+    }
+  }/*Данным свойством при раскрытии блока мы будем скрывать данный элемент(вместе с кнопкой)*/
+
+  &:not(.is-expanded){
+  max-height: var(--initialMaxHeight);
+}
+
+  &::before{
+    content: '';
+    position: absolute;
+    bottom:0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background-image: linear-gradient(180deg, rgba(20, 20, 20, 0) 39.75%, #141414 81.29%);
+    pointer-events: none;/*Отключаем возможность вазаимодействия с этим элементом*/
+    transition-duration: var(--transition-duration);
+
+  }
+
+  &__button{
+    @include abs-x;/*Центрируем по горизонтали*/
+
+    bottom: rem(60);
+
+    @include mobile{
+      bottom: rem(30);
+    }
+  }
+}

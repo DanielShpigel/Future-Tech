@@ -1,0 +1,56 @@
+@use '../helpers' as *;
+
+.section {
+  &__header {
+    padding-block: fluid(120,40);
+    background-color: var(--color-dark-10);
+
+    &-inner{
+      &:has(.section__actions){/*Данной строкой задаем
+      параметр поиска: если хедер-иннер имеет
+      в себе указанный класс, тогда к нему
+       применяем правила ниже*/
+        display: grid;
+        align-items: center;
+        column-gap: 1rem;
+
+        @include mobile-above{
+          grid-template-columns: 1fr auto;/*До ширины 767 и более элемент перестраивается в 2 колонки*/
+        }
+
+        @include mobile{
+          row-gap: rem(30);
+        }
+      }
+    }
+
+    &-info{
+      display: grid;
+      align-items: start;
+      row-gap: rem(16);
+
+      @include laptop{
+        row-gap: rem(10);
+      }
+
+    }
+  }
+
+  &__subtitle{
+    justify-self: start;/*Добавляем данное свойство чтобы элемент не растягивался на всю длину контейнера*/
+  }
+
+  &__body{
+    border-block:var(--border);/*по вертикали*/
+  }
+
+  &__actions,
+  &__link{
+    width: 100%;
+  }
+
+  &__link{
+    max-width: rem(360);
+  }
+}
+

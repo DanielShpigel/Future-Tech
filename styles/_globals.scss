@@ -1,0 +1,154 @@
+@use 'helpers' as *;
+
+/*
+Здесь будем указывать глобальные стили:
+body {
+    background-color: darkseagreen;
+    p{
+        @include fluid-text(48, 16);/* 48 - макс, для комп; 16 - мин, для мобилок
+
+        width: rem(100);
+
+        @include mobile{
+            background-color: red; /*на мобилках появляется бэк }}}*/
+
+html {/*данную строку добавляем ради файла js -
+теперь когда мы активируем бургеркнопку остальная разметка замирает, не скроллится*/
+  &.is-lock {
+    overflow: hidden;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+    @include fluid-text(18,14);/*Миксины прописываем в первую очередь.
+    смотрим в макете макс(десктоп) 
+    и мин(мобилки) значения размера текста(основного текста в параграфах),
+     передаем в качестве аргументов*/
+
+    font-family: var(--font-family-base);
+    letter-spacing: -0.03em;
+    color: var(--color-gray-50);
+    background-color: var(--color-dark);
+}
+
+main{
+  flex-grow: 1;/*Данным свойством задаем основному
+  контенту страницы занимать максимальное пространство
+  по высоте (прибивая секцию футера к низу)*/
+}
+
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+    color: var(--color-light);
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3 {
+    font-family:var(--font-family-accent); 
+    font-weight: 500;
+}
+
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+    /*font-family:var(--font-family-base); - не указываем,
+     так как наследуется от body*/
+    font-weight: 600;
+
+}
+
+h1, .h1{
+    @include fluid-text(70, 30);/*данной строкой
+     передаем максимальное(деск) и минимальное(мобил)
+      значение для заголовков первого уровня*/
+      line-height:1.2;/*этот параметр смотрим в макете
+      (справа, такое же название),
+      в нашем случае высота была 120% */
+}
+
+h2, .h2{
+    @include fluid-text(58, 28);
+     line-height:1.3;
+
+
+}
+
+h3, .h3{
+    @include fluid-text(40, 24);
+     line-height:1.5;
+}
+
+h4, .h4{
+    @include fluid-text(26, 18);
+     line-height:1.5;
+}
+
+h5, .h5{
+    @include fluid-text(24, 18);
+     line-height:1.5;
+}
+
+h6, .h6{
+    @include fluid-text(20, 16);
+     line-height:1.5;
+}
+
+a,
+button,
+textarea,
+label,
+input,
+select,
+svg *{
+    transition-duration: var(--transition-duration);
+}/*указываем все интерактивные элементы, и передаем 
+общее правило для анимаций (продолжительность перехода)*/
+
+a {
+    color: inherit;/*данным правилом указываем,
+     что цвет текста ссылок будет наследуемым 
+     от родительского элемента - body */
+
+     @include hover{
+        color: var(--color-accent);
+     }
+
+     &[class] {
+        text-decoration: none;/*данным правилом указываем,
+         что ссылки с указанным классом НЕ БУДУТ 
+         подчеркиваться при наведении*/
+     }
+}
+
+:focus-visible{
+    outline: rem(2) dashed var(--color-light);
+    /*2-x пиксельная светлая пунктирная обводка*/
+    outline-offset: rem(4);
+    /*задаем расстояние от границы элемента до края обводки */
+    transition-duration: 0s !important;
+}/*Данным псевдоклассом мы задаем правила для фокусирования
+ с помощью клавиатуры(клавиш)*/
+
+a,
+button{
+  &[aria-label]{
+  position:relative;
+
+  &::before{
+    @include abs-center;
+    @include square(rem(44));
+    content:'';
+
+  }/*Данной записью мы копкам и ссылкам
+   с атрибутом ариа-лейбл добавляем более
+   широкую кликабельную область*/
+}
+}

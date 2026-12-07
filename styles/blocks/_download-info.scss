@@ -1,0 +1,23 @@
+@use '../helpers' as *;
+
+.download-info {
+  display: inline-grid;
+  grid-template-columns: 1fr auto;/*Вторая колонка занимает столько пространства,
+   сколько нужно для содержимого, первая - все остальное*/
+  align-items: center;/*центрируем содержимое по вертикали*/
+  column-gap: rem(50);
+
+  @include laptop{
+    column-gap: rem(30);
+  }
+
+  &__team{
+    --personImageSize: #{rem(50)};
+    background-color: var(--color-dark);
+    border-radius: rem(12);
+
+    @include laptop{
+      --personImageSize: #{rem(40)};
+    }
+  }
+}

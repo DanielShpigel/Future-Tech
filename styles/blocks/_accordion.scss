@@ -1,0 +1,80 @@
+@use '../helpers' as *;
+
+.accordion{
+  &__details{
+    &[open]
+      /*Свойства для тега details с атрибутом
+      open(развернут по умолчанию)*/{
+      .accordion__title{
+        &::before,
+        &::after{
+          background-color: var(--color-light);
+        }
+
+        &::after{
+          rotate:0deg;
+        }
+      }
+
+      & + .accordion__content/*Обращаемся к соседнему элементу, когда у details есть атрибут open, тем самым раскрывая содержимое элемента(параграф)*/{
+        grid-template-rows: 1fr;
+      }
+    }
+
+  }
+
+  &__summary{
+    color: var(--color-light);
+    list-style: none;/*Данной строкой отключаем стандартное оформление(стрелочку для разворачивания элемента)*/
+
+    @include hover{
+      color: var(--color-accent);
+    }
+
+    &::-webkit-details-marker{
+      display: none;
+    }/*Данной записью отключаем стрелочку на браузерах, где list-style не поддерживается(firefox, safari)*/
+  }
+
+  &__title{
+    color:inherit;/*Заголовок наследует цвет от родительского элемента summary, а не от класса уровня заголовка*/
+    position: relative;
+    padding-right: rem(50);/*Указываем безопасное значение, чтобы знак плюс/минус не прилип к тексту заголовка элемента*/
+    transition-duration: var(--transition-duration);
+
+    &::before,
+    &::after/*Свойctва для создания символа плюса для разворачивания элемента*/{
+      @include abs-y;/*Вызываем миксин для центрирования по вертикали*/
+
+      content: '';
+      right:0;/*Прижимаем элемент к правой стороне элемента*/
+      width:rem(16);
+      height: rem(2);
+      background-color:var(--color-accent);
+      border-radius: 1rem;/*задаем любое значение больше 2пикс для скругления*/
+      transition-duration: var(--transition-duration);
+    }
+
+    &::after{
+      rotate:90deg;
+    }
+  }
+
+  &__content{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition-duration: 0.3s;
+
+    &-inner{
+      overflow: hidden;
+    }
+
+    &-body{
+      --offsetTop: #{fluid(24, 16)};
+
+      margin-top: var(--offsetTop);
+      padding-top: var(--offsetTop);
+      border-top: var(--border);
+    }
+  }
+}

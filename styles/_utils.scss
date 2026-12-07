@@ -1,0 +1,107 @@
+@use 'helpers' as *;/*данную строку пишем для того, 
+чтобы в данном файле мы могли использовать миксины, 
+функции и медиа-запросы*/
+
+.container{
+    max-width: calc(var(--container-width) + var(--container-padding-x) * 2);/* таким образом мы 
+    получаем корректное значение ширины по макету */
+    margin-inline:auto; /*данное свойство используем для центрирования элемента по гаризонтали*/
+    padding-inline: var(--container-padding-x);
+}
+
+.visually-hidden {
+    @include visually-hidden;
+}
+
+.hidden-mobile{
+    @include mobile{
+        display: none !important;/*этим правилом гарантированно 
+        будем скрывать элементы на ширине экрана 767 и уже;
+         данное правило прописываем с пометкой important,
+         чтобы перебить возможные конфликты, используем 
+         только для утилитарных классов*/
+    }
+}
+
+.visible-mobile{
+@include mobile-above{
+    display:none !important;/*этим утилитарным классом 
+    будем скрывать элементы на ширине 768 и более*/
+}
+}
+
+.full-vw-line { /*Данный класс создаем для того, чтобы создавать бордер(линию), выходящую за пределы ширины окна*/
+
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    width: calc(
+            (100vw - var(--container-width)) / 2 /*вычисляем ширину справа/слева от браузерного окна до 100% ширины(за пределами видимости)*/
+            );
+
+    height: rem(1);
+    background-color: var(--color-dark-15);
+  }
+
+  &--top{
+    &::before {
+      content: '';
+      bottom: 100%;
+    }
+  }
+  &--bottom{
+    &::after {
+      content: '';
+      top: 100%;
+    }
+
+  }
+  &--left{
+    &::before,
+    &::after {
+      content: '';
+      right:100%;
+    }
+
+  }
+  &--right{
+    &::before,
+    &::after {
+      content: '';
+      left:100%;
+    }
+  }
+
+}
+
+.circle-icon{/*Утилита для добавления желтой круглой кнопки ссылки после текста*/
+  --circleSize: #{rem(52)};
+  --circleMarginLeft: #{rem(20)};
+
+  position:relative;
+  min-height: var(--circleSize);
+  padding-right: calc(var(--circleSize) + var(--circleMarginLeft));
+
+  @include laptop{
+    --circleSize: #{rem(44)};
+    --circleMarginLeft: #{rem(14)};
+  }
+  @include mobile {
+    --circleSize: #{rem(40)};
+  }
+
+  &::after{
+    @include square(var(--circleSize));
+    @include abs-y;/*данным миксином позиционируем обьект абсолютом по вертикали*/
+
+    content: '';
+    right: 0;/*прижимаем элемент к правой границе элемента*/
+    background:
+      url("../../icons/arrow-top-right-black.svg") center no-repeat
+      var(--color-accent);/*Задали изображение и фоновый цвет под ним*/
+    border-radius:50%;
+  }
+}
+

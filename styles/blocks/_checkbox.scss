@@ -1,0 +1,60 @@
+@use '../helpers' as *;
+
+.checkbox{
+display: inline-flex;
+  align-items: center;
+  column-gap: rem(10);
+  color: var(--color-light);
+
+  @include laptop{
+    column-gap: rem(6);
+  }
+
+  @include hover{
+    color:var(--color-accent);
+
+    .checkbox__imput{
+      border-color:var(--color-accent);
+    }
+  }
+
+  &__imput{
+    --size: #{rem(28)};
+
+    appearance: none;/*Добавляем данное свойство для возможности стилизации данного элемента*/
+    margin: 0;
+
+    @include flex-center;/*Центрируем элемент активного состояния*/
+
+    @include square(var(--size));
+
+    border:var(--border);
+    border-radius:rem(4);
+    background-color: var(--color-dark-10);
+
+    @include laptop{
+      --size: #{rem(24)};
+    }
+
+    &:not(:checked){
+      &::after{
+        @include hide;
+      }
+    }
+
+    &::after{
+      content: '✔';
+      color:var(--color-light);
+      transition-duration: var(--transition-duration);
+    }
+
+    &:user-invalid{
+      border-color: var(--color-red);
+    }/*Данное свойство добавляет красную рамку, если обязательно поле ввода не было заполнено/выбрано*/
+
+  }
+
+  &__label{
+
+  }
+}

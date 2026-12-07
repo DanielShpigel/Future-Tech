@@ -1,0 +1,107 @@
+@use '../helpers' as *;
+
+.footer {
+  color: var(--color-dark-40);
+  &__body {
+    padding-block: fluid(80, 40);
+    /*отступы внутри блока,
+         плавное изменение размера через функцию(без единиц измерения)*/
+    border-bottom: var(--border);
+  }
+
+    &__menu {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);/*Данной строкой
+      задаем параметры для колонок футера - 5 колонок с
+      равномерно распределенной шириной окна*/
+      align-items: start;/*прижимаем все пункты меню как бы к верху блока*/
+      column-gap: fluid(80,20);
+
+      @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+        /*Данной записью адаптируем количество колонок,
+         начиная с ширины 1024 в формате: 2 колонки в ширину*/
+        row-gap: rem(40);
+      }
+
+      @include mobile {
+        row-gap: rem(20);
+      }
+
+      &-column {
+        display: grid;
+        row-gap: fluid(36, 16); /*Данным свойством задаю отступ от названия колонки до списка*/
+
+        &:last-child{
+          @include tablet {
+          grid-column: -1 / 1;/*так мы растягиваем последний элемент на 2 колонки*/
+          .footer__menu-list{
+            flex-direction: row;/*тем самым размещаем элементы не колонкой, а строкой*/
+          flex-wrap: wrap;/*перенос при переполнении*/
+            gap: rem(12);/* отступы между элементами*/
+          }
+          }
+        }
+
+
+      }
+
+      &-list{
+        display: flex;
+        flex-direction: column;
+        row-gap: fluid(18,8);
+      }
+
+      &-item {
+        display: flex;
+        align-items: center;
+        column-gap: rem(8);
+      }
+
+    }
+
+  &__extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 1rem;
+    padding-block: rem(40);
+
+    @include laptop{
+      padding-block: rem(24);
+    }
+
+    @include mobile {
+      flex-direction: column;/*элементы будут менять
+      ориентацию со строковой на колонку*/
+      row-gap: rem(20);/*отступ между элементами(строками)*/
+    }
+
+    &-menu {
+
+      &-list {
+        display: flex;
+      }
+
+      &-item {
+        &:not(:last-child){
+          ::after {
+            content: '|';
+            margin-inline: rem(11);
+          } /*Данной записью добавляем
+          разделительную черту после не последнего
+          элемента (то есть между первым и вторым),
+          и равные отступы по горизонтали
+          с обеих сторон от нее*/
+      }
+    }
+    }
+  }
+
+  &__soc1als{
+    @include mobile {
+      order: -1;/*переставляем элементы местами - поднимаем иконки сс наверх*/
+    }
+  }
+
+}

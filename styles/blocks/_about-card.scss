@@ -1,0 +1,20 @@
+@use '../helpers' as *;
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20,10);
+  height: 100%;/*Данным свойством делаем все карточки одинаковыми,
+   чтобы они не скакали, когда в одной 2 строки, а в другой 3*/
+
+  &__title {
+    display: flex;
+    align-items: center;/*Чтобы текст по отношению к кнопке справа был по середине*/
+     @include fluid-text(22, 16);
+
+    font-family: var(--font-family-base);
+    font-weight: 600;
+  }
+
+}
+

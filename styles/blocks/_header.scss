@@ -1,0 +1,153 @@
+@use "../helpers" as *;/*Используем знаки "../" перед папкой,
+ чтобы вернуться по иерархии вверх к нужной папке*/
+
+ /*Проинспектировав макет, отображаем основные параметры шапки сайта*/
+ .header {
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   /*Свойствами выше мы задаем нашей шапке свойства липкости-
+   при скролле страницы всегда будет оставаться сверху в видимой области*/
+
+   animation-name: scrolling-header;
+   animation-fill-mode: both;/*свойство для остановки анимации на ее последнем кадре (в данном случае. единственном)*/
+   animation-timeline: scroll();/*анимация будет выполняться при скролле страницы*/
+   animation-range:rem(100) rem(200);/*анимация будет добавляться
+    не сразу, а только после скролла на 100пикс,
+    и завершится на 200пикс (плавное появление)*/
+
+   @keyframes scrolling-header {
+     to{
+       box-shadow: 0 0 1rem 0 var(--color-dark-40);
+     }
+   }
+    &__promo {
+      background-color: var(--color-dark);
+        padding-block: rem(20);/*Отступ сверху и снизу в блоке - 20px*/
+        text-align: center;/*Центрируем текст по горизонтали*/
+        border-bottom: var(--border); /*Граница блока над шапкой сайта*/
+
+      @include mobile{
+        padding-block: rem(14);
+      }
+
+      @include mobile-s{
+        font-size:rem(12);
+      }
+
+      &-link{
+        .icon{
+          @include mobile-s{
+            column-gap: rem(5);
+          }
+        }
+      }
+
+
+    }
+
+    &__body{
+        padding-block: rem(24);/*Отступ сверху и снизу в блоке - 24px*/
+        background-color: var(--color-dark-10);
+      @include mobile{
+        padding-block: rem(20);
+      }
+
+        &-inner { /*такой записью мы к тегу header__body 
+            добавляем стили для header__body-inner*/
+            display: flex;
+            justify-content: space-between;/*создаем равное 
+            расстояние между элементами блока*/
+            align-items: center;/*Центрируем блок по горизонтали*/
+            column-gap: 1rem;/*этим свойством задаем безопасное 
+            расстояние между элементами блока 
+            (чтобы не слипались при изменении размера страницы)*/
+        }
+    }
+
+    &__overlay{
+        @include mobile-above{
+            display: contents;
+        }/* Данной записью мы для обьедененных 2 и 3 блока шапки задаем правило:
+        если экран больше размеров мобилки(767px?) -
+        мы отключаем обьединение (и тогда 2 и 3 блок
+        будут равномерно распределять размер шапки вместе с 1 блоком(ЛОГО))
+        Отличие от display:none - содержимое не скрывается, 
+        оно становится самостоятельным, без обертки из этого тега*/
+
+      @include mobile{/*Стили ниже(до &)
+      добавляем после того как в разметки добавили
+       класс is-active(для просмотра изменений,после добавления стилей -
+        удаляем его из разметки)*/
+        position:fixed;
+        inset: 0;/*так мы растянем элемент на весь экран*/
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        row-gap: 3rem;
+        padding: 1rem;
+        background-color: var(--color-dark-10);
+        transition-duration: var(--transition-duration);/*чтобы появлялся плавно overlay*/
+
+
+        &:not(.is-active){
+          @include hide;
+
+          translate: 100%;
+        }/*Когда данный класс не будет активен, для него будут действовать правила миксина hide,
+        и также он будет смещаться на 100% вправо чтобы не отражался в блоке */
+      }
+
+    }
+
+    &__menu{
+        &-list{
+            display: flex;
+            align-items: center;/*Центрируем внутри блока(уже по центру шапки)*/
+            column-gap: rem(16);/*За значение мы берем результат
+            вычитания расстояния от текста до границы элемента
+             из расстояния до текста следующего элемента (40 - 24) */
+            @include laptop {
+            column-gap: rem(6);
+             }
+
+          @include mobile{
+            overflow-y: auto;/*данное свойство добавляем на случай,
+       если пунктов меню будет много и нужно, чтобы они скроллились*/
+            flex-direction: column;
+            row-gap: 1rem;
+          }
+        }
+
+        &-link{
+            padding: rem(14) rem(24);/*задаем отступы внутри элемента
+            (от текста до границ выделяемой области),
+             первое значение - вертикаль, второе - горизонталь */
+             color: var(--color-gray-50);/*цвет текста для неактивного элемента меню*/
+          @include laptop {
+                padding:rem(10) rem(18);
+             }
+
+             &.is-active {
+                color: var(--color-light);/*цвет текста в активном состоянии*/
+                background-color: var(--color-dark);
+                font-weight: 500;
+                border: var(--border);
+                border-radius: rem(10);/*Понять какую рамку нужно делать по макету можно так:
+                1)В меню справа, блок Appearance, corner radius
+                2) Проинспектировав элемент через плагин Inspect Styles*/
+
+                pointer-events: none;/*Данным свойством отключаем возможность кликать на активную ссылку (пропадает поинтер)*/
+             }
+
+        }
+    }
+
+    &__contact-us-link{
+      @include mobile {
+        width: 100%;
+        max-width: rem(300);
+        align-self: center;/*чтобы флексэлемент не сьехал в центр*/
+      }
+    }
+ }

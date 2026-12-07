@@ -1,0 +1,47 @@
+@use 'helpers' as *;
+
+:root {
+--color-light:#FFFFFF;
+
+--color-dark:#141414;
+
+--color-dark-10:#1A1A1A;
+
+--color-dark-15:#262626;
+
+--color-dark-20:#333333;
+
+--color-dark-40:#666666;
+
+--color-gray-50:#7E7E81;
+
+--color-gray-60:#98989A;
+
+--color-accent: #FFD11A;
+
+--color-red: #FF5500;
+
+  --gradient:linear-gradient( 45deg,
+          var(--color-dark-15) 64%,
+          var(--color-accent) 136% );
+
+--border: #{rem(1)} solid var(--color-dark-15);/*оборачиваем вызов функции в такую конструкцию, иначе работать не будет*/
+
+  --shadow: 0 0 0 #{rem(4)} #191919;
+
+--font-family-base:'Inter', sans-serif;
+--font-family-accent:'Kumbh Sans', sans-serif;
+
+--container-width: #{rem(1600)};/* таким синтаксисом(решетка+фигурные скобки)
+мы явно даем понять, что нужно выполнить кастомную функцию rem - которая переведет пиксели в рэмы.
+данный размер мы взяли из одного из заголовков макета (FutureTech Features) */
+--container-padding-x: #{rem(16)}; /*задаем параметр отступа по горизонтали для контейнеров*/
+
+
+--transition-duration: 0.2s;/*оптимальное значение микро-анимации транзишн*/
+
+@include laptop {
+    --container-width:#{rem(1280)};/*это делаем из-за того, что в макете для 
+    десктопной версии поменялось значение (что?) */
+}
+}

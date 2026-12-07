@@ -1,0 +1,83 @@
+@use "./functions" as *;/*данной строкой получаем доступ к функциям из другого файла */
+
+
+$laptop: 1440.98;
+$tablet: 1023.98;
+$mobile: 767.98;
+$mobile-s: 480.98;
+/*создаем переменные под разные варианты устройств,
+ значения указываем без единиц измерения.
+ Знаки после запятой компенсируют баги различных браузеров,
+  поэтому прописываем так*/
+
+
+  @mixin laptop-above {
+    @media(width > rem($laptop)) {
+        @content;
+    }
+  }
+
+  @mixin laptop {
+    @media(width <= rem($laptop)) {
+        @content;
+    }
+  }
+
+  @mixin tablet-above {
+    @media(width > rem($tablet)) {
+        @content;
+    }
+  }
+
+  @mixin tablet {
+    @media(width <= rem($tablet)) {
+        @content;
+    }
+  }
+
+  @mixin mobile-above {
+    @media(width > rem($mobile)) {
+        @content;
+    }
+  }
+
+  @mixin mobile{
+    @media(width <= rem($mobile)) {
+        @content;
+    }
+  }
+
+  @mixin mobile-s-above {
+    @media(width >rem($mobile-s)) {
+        @content;
+    }
+  }
+
+  @mixin mobile-s {
+    @media(width <= rem($mobile-s)) {
+        @content;
+    }
+  }
+
+  @mixin hover($hasActiveEffectOnMobile: true) {
+    @media (any-hover: hover){/*этот медиа-запрос будет работать только
+        на тех устройствах, где он возможен(эффект наведения курсора), на 
+        тач-устройствах работать не будет*/
+        &:hover {
+            @content;
+        }
+    }
+
+    @if ($hasActiveEffectOnMobile) {/*данное выражение в миксине говорит, 
+        что если эффект ховер не поддерживается - то такое свойство 
+        работать не будет, но при нажимании(active) будет кратковременно 
+        показывать контент*/
+        @media (any-hover: none){
+            &:active{
+                @content;
+            }
+        }
+    }
+  }
+  /*данный миксин нужен для предотващения
+  эффекта залипания на мобилках*/

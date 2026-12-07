@@ -1,0 +1,49 @@
+@use '../helpers' as *;
+
+.icon {
+  display: inline-flex; /*строчная флекс-модель*/
+  align-items: center; /*центрируем по вертикали*/
+  column-gap: rem(10); /*задаем отступ от текста в 10px*/
+
+  &::after {
+    --size: #{rem(24)};
+
+    @include square(var(--size));
+    /*Сначала мы задали переменную
+            с размерами сторон, далее передаем в качестве аргумента в миксин,
+             который принимает значение, и приводит в соотношении 1:1(квадрат)*/
+
+    content: '';
+    flex-shrink: 0; /*теперь наш элемент не будет сжиматься*/
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    @include laptop {
+      --size: #{rem(20)};
+      /*Адаптив для ноутбуков/планшетов -
+                   размер стрелочки меняется с 24 на 20 пикс*/
+    }
+  }
+
+  &--yellow-arrow {
+    &::after {
+      background-image: url('../../icons/arrow-top-right_yellow.svg');
+    }
+  }
+
+  &--yellow-eye {
+    &::after {
+      background-image: url('../../icons/eye_yellow.svg');
+    }
+  }
+
+  &--gray-arrow-down {
+    &::after {
+      background-image: url('../../icons/gray-arrow-down.svg');
+    }
+  }
+}
+
+
+    

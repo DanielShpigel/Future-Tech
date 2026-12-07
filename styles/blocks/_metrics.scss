@@ -1,0 +1,80 @@
+@use '../helpers' as *;
+
+.metrics {
+  --columns: 3;
+
+  &--4-cols{
+    --columns: 4;
+    text-align: center;
+
+    .metrics__item{
+      padding:fluid(80, 20);
+    }
+
+    @include tablet-above{
+      .metrics__item:nth-child(4n){
+        padding-right: 0;
+      }
+    }
+
+    @include tablet{
+      --columns:2;
+      padding-inline: 0;
+
+      .metrics__item {
+        border-bottom: var(--border);
+        &:nth-child(even) {
+          padding-right: var(--container-padding-x);
+          border-right: none; /*У нечетных элементов убираем бордер справа*/
+        }
+
+        &:nth-child(odd) {
+          padding-left: var(--container-padding-x);
+        }
+      }
+
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr); /*сетка из трех равных частей*/
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column-reverse;/*делаем реверс, чтобы упорядочить блоки по макету*/
+    justify-content: start;/*Прижимаем содержимое к верхней границе элемента*/
+    row-gap:rem(10);/*отступы внутри элемента по вертикали*/
+    padding:rem(50);
+
+    @include laptop{
+      padding: rem(30) rem(40);
+      row-gap:rem(2);
+    }
+
+    @include tablet {
+      padding: rem(20) rem(20);
+      row-gap: 0;
+
+    }
+
+    &:first-child { /*у первого элемента
+    скидываем левый отступ, так как там блок
+     элементов по контентной сетке*/
+      padding-left: 0;
+    };
+
+    &:not(:last-child) {
+      border-right:var(--border);
+    }
+
+  }
+
+  &__value {
+    font-weight: 600;
+  }
+
+  &__sign{
+    color: var(--color-accent);
+  }
+}

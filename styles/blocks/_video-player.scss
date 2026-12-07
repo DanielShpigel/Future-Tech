@@ -1,0 +1,75 @@
+@use '../helpers' as *;
+
+.video-player{
+  position: relative;
+
+  &__video{
+    width: 100%;
+    height: fluid(412, 210);
+    object-fit: cover;
+    border-radius:rem(12);
+
+    &--small{
+      height: fluid(290, 208);
+    }
+
+    @include laptop{
+      border-radius: rem(10);
+    }
+  }
+
+  &__panel{
+    position: absolute;
+    inset: 0;/*Растягиваем элемент на всю ширину и высоту родительского элемента*/
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    column-gap: 1rem;/*Данное свойство добавляем, чтобы элементы точно не слиплись*/
+    padding: rem(30);
+    transition-duration: var(--transition-duration);
+
+    &--center{
+      align-items: center;
+      justify-content: center;
+    }
+
+    &:not(.is-active){
+      @include hide;
+    }
+
+    &::before{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+          180deg,
+          rgba(20, 20, 20, 0) 44%,
+          #141414 100%
+      );
+    }
+
+    *{/*Данной записью не позволяем градиенту перекрыть элемент тайминга*/
+      position: relative;
+    }
+  }
+
+  &__play-button{
+    --size: #{rem(70)};
+
+    @include flex-center;/*Центрируем содержимое по центру элемента*/
+    @include square(var(--size));
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: var(--color-light);
+
+    @include hover{
+      color: var(--color-accent);
+    }
+
+    @include laptop{
+      --size: #{rem(50)};
+    }
+  }
+}
+
