@@ -15,11 +15,11 @@ jobs:
 
       - name: Загрузка файлов в бакет VK Cloud
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.VK_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.VK_SECRET_ACCESS_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.VK_FUTURE_TECH_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.VK_FUTURE_TECH_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ru-msk
         run: |
-          aws s3 sync . s3://muartist \
+          aws s3 sync . s3://future.tech \
             --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
             --delete \
             --exclude ".git/*" \
