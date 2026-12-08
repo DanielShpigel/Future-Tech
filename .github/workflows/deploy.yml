@@ -1,0 +1,26 @@
+name: Deploy to VK Cloud Bucket
+
+on:
+  push:
+    branches:
+      - main  # Если у вас основная ветка называется master, замените на master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачивание репозитория
+        uses: actions/checkout@v4
+
+      - name: Загрузка файлов в бакет VK Cloud
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.VK_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.VK_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ru-msk
+        run: |
+          aws s3 sync . s3://muartist \
+            --endpoint-url https://hb.ru-msk.vkcloud-storage.ru \
+            --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*"
